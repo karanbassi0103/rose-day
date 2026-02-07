@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Rose Day – For Aditi 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd6e8);
+  min-height:100vh;
+  color:#4b0b2a;
+  overflow-x:hidden;
+}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative;z-index:2}
+.hero h1{font-family:'Playfair Display',serif;font-size:3rem}
+.hero p{margin-top:12px;font-size:1.2rem;opacity:.9}
+.rose{font-size:6rem;margin:30px 0;cursor:pointer;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.section{max-width:900px;margin:0 auto;padding:60px 20px}
+.card{background:rgba(255,255,255,.35);backdrop-filter:blur(16px);border-radius:24px;padding:30px;margin-bottom:30px;box-shadow:0 20px 40px rgba(75,11,42,.25);animation:fadeUp 1.2s ease both}
+.card h2{font-family:'Playfair Display',serif;margin-bottom:12px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+footer{text-align:center;padding:30px 16px;opacity:.85}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.heart{position:absolute;font-size:1.2rem;opacity:.5;animation:float 9s linear infinite}
+@keyframes float{0%{transform:translateY(100vh) scale(.8)}100%{transform:translateY(-10vh) scale(1.3)}}
+</style>
+
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<section class="hero">
+  <h1>Happy Rose Day 🌹</h1>
+  <p>For Aditi — from my heart to yours</p>
+  <div class="rose" onclick="openLetter()">🌹</div>
+  <p id="tapText">Tap the rose</p>
+</section>
+
+<section class="section" id="letter" style="display:none">
+  <div class="card">
+    <h2>A Letter for You 💌</h2>
+    <p>
+      Aditi, this rose carries more than color and fragrance — it carries my feelings for you.
+      In your smile, I find comfort. In your presence, I find peace. You turn ordinary moments
+      into memories and silence into warmth. On this Rose Day, I don’t just give you a flower,
+      I give you my heart, my care, and a promise to choose you — today and always.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="card" style="text-align:center">
+    <button onclick="revealThoughts()" id="revealBtn" style="background:linear-gradient(135deg,#ff5f8a,#ff85a1);color:white;padding:14px 28px;border-radius:999px;font-size:1.1rem;box-shadow:0 10px 25px rgba(255,95,138,.45);transition:.4s">💖 Tap to Open My Heart</button>
+    <div id="hiddenThoughts" style="display:none;margin-top:20px;animation:fadeIn 1.5s ease forwards">
+      <h2>A Line, Just for You 💌</h2>
+      <p id="loveLine"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="card" style="text-align:center">
+    <p style="font-style:italic">
+      This isn’t just a page — it’s a small feeling I wanted you to carry today.
+      <br><br>
+      Happy Rose Day, Aditi 🌹
+    </p>
+  </div>
+</section>
+
+<footer>
+  🌹 Made with love, just for Aditi 🌹
+</footer>
+
+<script>
+function openLetter(){
+  document.getElementById('letter').style.display='block';
+  document.getElementById('tapText').textContent='';
+  document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+}
+
+const items=document.querySelectorAll('.timeline .item');
+window.addEventListener('scroll',()=>{
+  items.forEach(i=>{
+    if(i.getBoundingClientRect().top<window.innerHeight-100){
+      i.classList.add('show');
+    }
+  })
+})
+
+function pick(text){
+  const r=document.getElementById('pickResult');
+  r.textContent='You chose: '+text+' — because you deserve it.';
+}
+
+function revealThoughts(){
+  document.getElementById('hiddenThoughts').style.display='block';
+  document.getElementById('revealBtn').style.display='none';
+}
+
+const lines=[
+  'You don’t need a rose to be special — you already are.',
+  'Some hearts feel like home. Yours is mine.',
+  'Every version of my future has you in it.',
+  'If comfort had a name, it would sound like you.',
+  'You make ordinary days feel quietly beautiful.'
+];
+
+document.getElementById('loveLine').textContent = lines[Math.floor(Math.random()*lines.length)];
+
+// floating hearts
+const heartsContainer=document.getElementById('hearts');
+for(let i=0;i<18;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent='💖';
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDelay=Math.random()*8+'s';
+  h.style.fontSize=(12+Math.random()*14)+'px';
+  heartsContainer.appendChild(h);
+}
+</script>
+
+</body>
+</html>
